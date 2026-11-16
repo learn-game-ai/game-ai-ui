@@ -5,7 +5,7 @@ alwaysApply: true
 
 # SDD 执行规则
 
-适用范围：本项目 SDD command、agent、skill 及其产生的文档。通用行为引用 [宪章](constitution.md)；UI 制作行为引用 [UI 制作规则](sdd-ui.md) 的 UI-01 至 UI-36。
+适用范围：本项目 SDD command、agent、skill 及其产生的文档。通用行为引用 [宪章](constitution.md)；UI 制作行为引用 [UI 制作规则](sdd-ui.md) 的 `UI-01｜审批材料` 至 `UI-36｜交付基线`。
 
 ## 入口与职责
 
