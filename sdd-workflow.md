@@ -40,8 +40,8 @@ flowchart TD
 | 组成 | 入口 | 维护内容 |
 | --- | --- | --- |
 | 通用规则 | [constitution.md](.trae/rules/constitution.md) | 文档、编号、状态、版本与确认 |
-| UI 规则 | [ui-workflow.md](ui-workflow.md) | 制作顺序与 UI 质量要求 |
 | SDD 规则 | [sdd.md](.trae/rules/sdd.md) | 执行路由、文档位置和追溯 |
+| UI 规则 | [.trae/rules/sdd-ui.md](.trae/rules/sdd-ui.md) | 制作顺序与 UI 质量要求 |
 | 命令 | [.trae/commands/](.trae/commands/) | 动作入口 |
 | 技能 | [ui-sdd/SKILL.md](.trae/skills/ui-sdd/SKILL.md) | 动作步骤与模板选择 |
 | 专项检查 | [.trae/agents/](.trae/agents/) | 规格检查、验收证据检查 |
