@@ -4,4 +4,4 @@
 
 | 编号 | 名称 | 详情 |
 | --- | --- | --- |
-| REF-001 | 农场产品需求草案 | [game-prd.md](references/game-prd.md) 1.1.1 |
+| REF-001 | 农场产品需求草案 | [game-gdd.md](references/game-gdd.md) 1.1.1 |
