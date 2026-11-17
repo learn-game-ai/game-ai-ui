@@ -31,9 +31,9 @@ alwaysApply: true
 
 ## 需求与事实来源
 
-适用范围：本节规则对 command、agent、skill、rule 仅适用于其产生的文档，不适用于 command、agent、skill、rule 本体和 `AGENTS.md`、`README.md` 文件。
+适用范围：本节规则适用于 `projects/<项目名称>/` 下的文档，不适用于 command、agent、skill、rule 本体和 `AGENTS.md`、`README.md` 文件。
 
-- **S-01｜集中记录**：事实来源统一记录在 `sources.md`。
+- **S-01｜集中记录**：事实来源统一记录在 `projects/<项目名称>/sources.md`。
 - **S-02｜记录范围**：用户需求、确认、反馈、建议及外部依据均纳入事实来源记录。
 - **S-03｜来源编号**：每条来源记录具有唯一且不可变的编号。
 - **S-04｜类型区分**：需求、事实、建议、假设和确认结论必须分别标识。
@@ -44,7 +44,7 @@ alwaysApply: true
 
 ## 澄清与 spec 编写
 
-适用范围：本节规则对 command、agent、skill、rule 仅适用于其产生的文档，不适用于 command、agent、skill、rule 本体和 `AGENTS.md`、`README.md` 文件。
+适用范围：本节规则适用于 `projects/<项目名称>/` 下的文档，不适用于 command、agent、skill、rule 本体和 `AGENTS.md`、`README.md` 文件。
 
 - **Q-01｜上下文检查**：编写 spec 前，先检查已有需求、确认记录和项目约束。
 - **Q-02｜允许补充**：上下文能够明确推导的信息，可以由 Agent 补充。
@@ -57,7 +57,7 @@ alwaysApply: true
 
 ## 文档版本与修订
 
-适用范围：本节规则对 command、agent、skill、rule 仅适用于其产生的文档，不适用于 command、agent、skill、rule 本体和 `AGENTS.md`、`README.md` 文件。
+适用范围：本节规则适用于 `projects/<项目名称>/` 下的文档，不适用于 command、agent、skill、rule 本体和 `AGENTS.md`、`README.md` 文件。
 
 - **V-01｜版本标识**：每份受管理文档必须标明版本号。
 - **V-02｜修订递增**：每次修订必须增加版本号。
@@ -66,23 +66,23 @@ alwaysApply: true
 - **V-05｜完整性**：最新版本必须包含该文档全部有效内容。
 - **V-06｜历史独立**：理解最新版本不得依赖旧版本中的内容。
 - **V-07｜公共依赖**：最新版本可以引用当前有效的公共规则或其他职责明确的文档。
-- **V-08｜修订记录**：修订内容和原因统一记录在 `changes.md`。
+- **V-08｜修订记录**：修订内容和原因统一记录在 `projects/<项目名称>/changes.md`。
 - **V-09｜正文边界**：业务文档不嵌入修订日志。
 - **V-10｜引用一致**：修订涉及名称、路径或条款编号时，必须同步更新相关引用。
 - **V-11｜历史版本**：仅用于记录旧版本的文档，仅作为备份，不作为事实依据和参考。
 
 ## 任务管理
 
-适用范围：本节规则对 command、agent、skill、rule 仅适用于其产生的文档，不适用于 command、agent、skill、rule 本体和 `AGENTS.md`、`README.md` 文件。
+适用范围：本节规则适用于 `projects/<项目名称>/` 下的文档，不适用于 command、agent、skill、rule 本体和 `AGENTS.md`、`README.md` 文件。
 
-- **T-01｜任务总表**：任务总览统一维护在 `tasks.md`。
-- **T-02｜任务详情**：每个任务的详细内容存放在 `tasks/` 目录。
+- **T-01｜任务总表**：任务总览统一维护在 `projects/<项目名称>/tasks.md`。
+- **T-02｜任务详情**：每个任务的详细内容存放在 `projects/<项目名称>/tasks/` 目录。
 - **T-03｜任务编号**：任务编号采用 `TASK-主版本号.次版本号.修订号`。
 - **T-04｜编号唯一**：任务编号在项目范围内唯一，包含已完成和已取消的任务。
 - **T-05｜编号不可变**：任务创建后，编号不得修改或重新分配。
 - **T-06｜编号与版本分离**：任务编号用于标识任务，不随任务文档版本变化。
 - **T-07｜编号分配**：任务编号按项目统一编号序列分配。
-- **T-08｜总表边界**：`tasks.md` 只维护编号、名称、状态和详情链接。
+- **T-08｜总表边界**：`projects/<项目名称>/tasks.md` 只维护编号、名称、状态和详情链接。
 - **T-09｜详情内容**：任务详情必须包含目标、交付物、验收标准和依赖关系。
 - **T-10｜状态集合**：执行状态限定为 “待开始、进行中、已完成、已取消”。
 - **T-11｜阻塞标识**：阻塞作为独立标识记录，不替代执行状态。
@@ -90,7 +90,7 @@ alwaysApply: true
 
 ## 审核与用户确认
 
-适用范围：本节规则对 command、agent、skill、rule 仅适用于其产生的文档，不适用于 command、agent、skill、rule 本体和 `AGENTS.md`、`README.md` 文件。
+适用范围：本节规则适用于 `projects/<项目名称>/` 下的文档，不适用于 command、agent、skill、rule 本体和 `AGENTS.md`、`README.md` 文件。
 
 - **A-01｜审核清单**：待审核清单存放在 `reviews/` 目录。
 - **A-02｜审核范围**：每份清单必须列出本次审核涉及的全部文档。
@@ -99,7 +99,7 @@ alwaysApply: true
 - **A-05｜审核状态**：审核状态限定为 “待审核、审核中、通过、需修改”。
 - **A-06｜确认标识**：需要用户决策的事项标记为 “待确认”。
 - **A-07｜明确确认**：只有用户明确同意，才能变更为 “已确认”。
-- **A-08｜确认记录**：用户确认的对象、版本和范围记录在 `sources.md`。
+- **A-08｜确认记录**：用户确认的对象、版本和范围记录在 `projects/<项目名称>/sources.md`。
 - **A-09｜确认边界**：确认只对用户明确同意的内容有效。
 - **A-10｜重新确认**：已确认内容发生实质变化时，变更部分重新标记为 “待确认”。
 - **A-11｜状态分离**：审核通过不等于用户已确认。
@@ -107,7 +107,7 @@ alwaysApply: true
 
 ## 任务交接
 
-适用范围：本节规则对 command、agent、skill、rule 仅适用于其产生的文档，不适用于 command、agent、skill、rule 本体和 `AGENTS.md`、`README.md` 文件。
+适用范围：本节规则适用于 `projects/<项目名称>/` 下的文档，不适用于 command、agent、skill、rule 本体和 `AGENTS.md`、`README.md` 文件。
 
 - **H-01｜交接位置**：任务交接文档存放在 `handoffs/` 目录。
 - **H-02｜交接引用**：交接文档必须引用完成交接所需的全部相关文档。
@@ -119,7 +119,7 @@ alwaysApply: true
 
 ## 公共文件命名规则
 
-适用范围：本节规则对 command、agent、skill、rule 仅适用于其产生的文档，不适用于 command、agent、skill、rule 本体和 `AGENTS.md`、`README.md` 文件。
+适用范围：本节规则适用于 `projects/<项目名称>/` 下的文档，不适用于 command、agent、skill、rule 本体和 `AGENTS.md`、`README.md` 文件。
 
 - **F-01｜信息标识**：阶段性文档的文件名必须包含能够识别本次工作范围的标识。
 - **F-02｜阶段区分**：同一工作范围存在多个阶段或批次时，文件名必须包含阶段或批次标识。
@@ -143,5 +143,3 @@ alwaysApply: true
 - `projects/<项目名称>/prompts/`：提示词文档。
 - `projects/<项目名称>/assets.md`：资产总览。
 - `projects/<项目名称>/assets/`：资产文档。
-
-适用范围：本宪章中的业务文档文件名与目录名均相对所属项目目录 `projects/<项目名称>/`。
