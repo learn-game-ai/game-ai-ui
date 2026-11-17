@@ -126,20 +126,22 @@ alwaysApply: true
 - **F-03｜任务关联**：仅针对单个任务的文档，文件名必须包含任务编号。
 - **F-04｜版本区分**：同一文档保留多个版本时，文件名必须包含文档版本号。
 
-## 文件职责
+## 项目目录结构
 
-- `sources.md`：事实来源、假设和用户确认记录。
-- `changes.md`：文档修订内容及原因。
-- `spec.md`：当前有效的需求规格。
-- `references.md`：参考总览。
-- `references/`：参考文档、资料。
-- `tasks.md`：任务总览。
-- `tasks/`：任务详情。
-- `reviews.md`：审核总总览。
-- `reviews/`：审核清单与审核结论。
-- `handoffs.md`：任务交接总览。
-- `handoffs/`：任务交接文档。
-- `prompts.md`：提示词总览。
-- `prompts/`：提示词文档。
-- `assets.md`：资产总览。
-- `assets/`：资产文档。
+- `projects/<项目名称>/sources.md`：事实来源、假设和用户确认记录。
+- `projects/<项目名称>/changes.md`：文档修订内容及原因。
+- `projects/<项目名称>/spec.md`：当前有效的需求规格。
+- `projects/<项目名称>/references.md`：参考总览。
+- `projects/<项目名称>/references/`：参考文档、资料。
+- `projects/<项目名称>/tasks.md`：任务总览。
+- `projects/<项目名称>/tasks/`：任务详情。
+- `projects/<项目名称>/reviews.md`：审核总总览。
+- `projects/<项目名称>/reviews/`：审核清单与审核结论。
+- `projects/<项目名称>/handoffs.md`：任务交接总览。
+- `projects/<项目名称>/handoffs/`：任务交接文档。
+- `projects/<项目名称>/prompts.md`：提示词总览。
+- `projects/<项目名称>/prompts/`：提示词文档。
+- `projects/<项目名称>/assets.md`：资产总览。
+- `projects/<项目名称>/assets/`：资产文档。
+
+适用范围：本宪章中的业务文档文件名与目录名均相对所属项目目录 `projects/<项目名称>/`。

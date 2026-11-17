@@ -15,7 +15,6 @@ ACTIONS = (
 STATES = {"待开始", "进行中", "已完成", "已取消"}
 ROOT_DOCS = (
     "AGENTS.md", "README.md", "ui-workflow.md", "sdd-workflow.md",
-    "sources.md", "changes.md", "tasks.md", "reviews.md", "references.md",
 )
 
 
@@ -39,9 +38,14 @@ def validate(root):
         require(name)
     for folder in (
         ".trae/rules", ".trae/commands", ".trae/agents",
-        ".trae/skills/ui-sdd", ".trae/specs", "tasks", "reviews",
+        ".trae/skills/ui-sdd", "projects",
     ):
         files.update((root / folder).rglob("*.md"))
+
+    projects = sorted(path for path in (root / "projects").glob("*") if path.is_dir())
+    for project in projects:
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", project.name):
+            errors.append(f"项目目录名称无效：{project.name}")
 
     skill = require(".trae/skills/ui-sdd/SKILL.md")
     stages = require(".trae/skills/ui-sdd/references/stages.md")
@@ -121,29 +125,34 @@ def validate(root):
         if "{{" in body and not is_template:
             errors.append(f"正文含未填写占位符：{path.relative_to(root)}")
 
-    tasks_path = root / "tasks.md"
-    if tasks_path.is_file():
+    for project in projects:
+        tasks_path = project / "tasks.md"
+        if not tasks_path.is_file():
+            if any((project / "tasks").glob("TASK-*.md")):
+                errors.append(f"缺少文件：{tasks_path.relative_to(root)}")
+            continue
+        label = str(tasks_path.relative_to(root))
         seen = set()
         for line in tasks_path.read_text(encoding="utf-8").splitlines():
             if not line.startswith("| TASK-"):
                 continue
             cells = [cell.strip() for cell in line.strip("|").split("|")]
             if len(cells) != 4:
-                errors.append("tasks.md 应只有编号、名称、状态、详情四列")
+                errors.append(f"{label} 应只有编号、名称、状态、详情四列")
                 continue
             identifier, _, state, detail = cells
             if not re.fullmatch(r"TASK-\d+\.\d+\.\d+", identifier) or identifier in seen:
-                errors.append(f"任务编号无效或重复：{identifier}")
+                errors.append(f"任务编号无效或重复：{project.name}/{identifier}")
             seen.add(identifier)
             if state not in STATES:
-                errors.append(f"任务状态无效：{state}")
+                errors.append(f"任务状态无效：{project.name}/{identifier} → {state}")
             link = re.search(r"\[[^\]]+\]\((tasks/[^)]+)\)", detail)
             if not link or not Path(link[1]).name.startswith(identifier + "-"):
-                errors.append(f"任务详情与编号不对应：{identifier}")
-        for path in (root / "tasks").glob("TASK-*.md"):
+                errors.append(f"任务详情与编号不对应：{project.name}/{identifier}")
+        for path in (project / "tasks").glob("TASK-*.md"):
             match = re.match(r"(TASK-\d+\.\d+\.\d+)-", path.name)
             if not match or match[1] not in seen:
-                errors.append(f"任务未登记：{path.name}")
+                errors.append(f"任务未登记：{path.relative_to(root)}")
 
     return errors, len(files), len(rule_ids)
 
@@ -152,7 +161,7 @@ def self_test(root):
     """在临时副本中验证校验器，不改动项目。"""
     cases = (
         ("断链", "README.md", "\n[缺失文件](missing-sdd-file.md)\n", "断链："),
-        ("非法状态", "tasks.md",
+        ("非法状态", "projects/self-test-a/tasks.md",
          "\n| TASK-9.9.9 | 样例 | 已阻塞 | [详情](tasks/TASK-9.9.9-example.md) |\n",
          "任务状态无效："),
         ("重复规则", ".trae/rules/sdd.md", "\n- **SDD-01｜重复**：样例。\n", "规则重号："),
@@ -164,13 +173,28 @@ def self_test(root):
             destination = fixture / name
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(root / name, destination)
-        for folder in (".trae", "tasks", "reviews"):
-            shutil.copytree(root / folder, fixture / folder,
-                            ignore=shutil.ignore_patterns("__pycache__", ".DS_Store"))
+        for folder in (".trae", "projects"):
+            if (root / folder).is_dir():
+                shutil.copytree(root / folder, fixture / folder,
+                                ignore=shutil.ignore_patterns("__pycache__", ".DS_Store"))
+        # 两个项目使用相同编号应通过；记录按项目隔离。
+        for scope in ("self-test-a", "self-test-b"):
+            project = fixture / "projects" / scope
+            (project / "tasks").mkdir(parents=True, exist_ok=True)
+            (project / "tasks/TASK-1.0.0-example.md").write_text(
+                "# 样例任务\n\n版本：1.0.0\n", encoding="utf-8"
+            )
+            (project / "tasks.md").write_text(
+                "# 任务总览\n\n版本：1.0.0\n\n"
+                "| 编号 | 名称 | 状态 | 详情 |\n"
+                "| --- | --- | --- | --- |\n"
+                "| TASK-1.0.0 | 样例 | 待开始 | "
+                "[详情](tasks/TASK-1.0.0-example.md) |\n", encoding="utf-8"
+            )
         errors, _, _ = validate(fixture)
         if errors:
             raise AssertionError(f"正常副本未通过：{errors}")
-        print("PASS 正常副本")
+        print("PASS 正常副本及跨项目相同任务编号")
         for label, relative, addition, expected in cases:
             path = fixture / relative
             original = path.read_text(encoding="utf-8")
@@ -180,6 +204,23 @@ def self_test(root):
             if not any(expected in item for item in errors):
                 raise AssertionError(f"未检出{label}：{errors}")
             print(f"PASS 检出{label}")
+        project = fixture / "projects/self-test-a"
+        task_table = project / "tasks.md"
+        original = task_table.read_text(encoding="utf-8")
+        task_table.write_text(
+            original + original.splitlines()[-1] + "\n", encoding="utf-8"
+        )
+        errors, _, _ = validate(fixture)
+        task_table.write_text(original, encoding="utf-8")
+        if not any("任务编号无效或重复：self-test-a/TASK-1.0.0" in item for item in errors):
+            raise AssertionError(f"未检出同项目任务重号：{errors}")
+        print("PASS 检出同项目任务重号")
+        task_table.unlink()
+        errors, _, _ = validate(fixture)
+        task_table.write_text(original, encoding="utf-8")
+        if not any("缺少文件：projects/self-test-a/tasks.md" in item for item in errors):
+            raise AssertionError(f"未检出有详情但缺失任务总表：{errors}")
+        print("PASS 检出缺失项目任务总表")
         command = fixture / ".trae/commands/sdd-start.md"
         original = command.read_bytes()
         command.unlink()
